@@ -9,6 +9,11 @@
 | [vco-design-studio](https://github.com/chloeyntu-byte/vco-design-studio) | 工具 / VCO 设计 | 待评估 | 确认 EDA 及 AI 的实际职责 | — |
 | [gmoverid-skill](https://github.com/Arcadia-1/gmoverid-skill) | 工具 / gm/Id | 待评估 | 确认可运行示例、环境和输出 | — |
 | [analog-canvas](https://github.com/cascode-ai/analog-canvas) | AI / 原理图自动化、EDA MCP、规格验证 | 待学习 | 固定 CLI 版本，运行共源放大器示例并核对 SVG、网表和参数扰动 | [学习页](projects/analog-canvas/index.md) |
+| [analog-design-bench](https://github.com/Arcadia-1/analog-design-bench) | AI / 模拟设计 benchmark、Agent 验证 | 待评估 | 打开 tasks/，挑 1 个任务手动跑 ngspice testbench 并对照验证器 | — |
+| [AnalogSAGE](https://github.com/xz-group/AnalogSAGE) | AI / 多 Agent 模拟设计、尺寸优化 | 待评估 | 跑 1 个 opamp 任务，检查 netlist_refined 与仿真日志 | — |
+| [AnalogGym-Opt](https://github.com/Computing-Intelligent-Decision-Team/AnalogGym-Opt) | AI / GRPO 尺寸优化、MCP | 待评估 | 跑 evaluate_design 单点，再短跑 GRPO 看奖励变化 | — |
+| [layout-canvas](https://github.com/Kairos2425/layout-canvas) | 工具 / 模拟版图、DRC/LVS/PEX、MCP | 待评估 | 编译 examples/diffamp.json，跑 verify 看 DRC/LVS | — |
+| [OpenSERDES](https://github.com/SparcLab/OpenSERDES) | 电路 / SerDes、全数字 | 待评估 | 读过采样 CDR，与 serdes_sky130 的模拟前端对照 | — |
 
 ## 状态说明
 
