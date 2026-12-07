@@ -14,6 +14,9 @@
 | [AnalogGym-Opt](https://github.com/Computing-Intelligent-Decision-Team/AnalogGym-Opt) | AI / GRPO 尺寸优化、MCP | 待评估 | 跑 evaluate_design 单点，再短跑 GRPO 看奖励变化 | — |
 | [layout-canvas](https://github.com/Kairos2425/layout-canvas) | 工具 / 模拟版图、DRC/LVS/PEX、MCP | 待评估 | 编译 examples/diffamp.json，跑 verify 看 DRC/LVS | — |
 | [OpenSERDES](https://github.com/SparcLab/OpenSERDES) | 电路 / SerDes、全数字 | 待评估 | 读过采样 CDR，与 serdes_sky130 的模拟前端对照 | — |
+| [gator](https://github.com/FengyanWong/gator) | AI / 强化学习尺寸优化、ngspice 与 Virtuoso/Spectre | 待评估 | 用内置 Level-1 五管 OTA 完成一轮 ngspice 尺寸搜索，再把同一契约映射到自己的 SPICE testbench | — |
+| [gmid（Mosplot）](https://github.com/medwatt/gmid) | 工具 / gm/Id、跨角尺寸优化、SPICE 验证网表 | 待评估 | 先读两级 Miller OTA 的 design.py，再用一个公开 PDK 建立最小 LUT 并核对生成网表 | — |
+| [DesignTools / LCDCO](https://github.com/emmanestallo/DesignTools) | 工具与电路 / IHP SG13G2 DCO、EM、PEX、DRC/LVS | 待评估 | 打开 LCDCO workspace，先运行 tb_ind 的 AC 分析，再确认顶层长瞬态的可承受运行时间 | — |
 
 ## 状态说明
 
@@ -26,3 +29,9 @@
 - **已归档**：不再推进，有理由可查。
 
 作者发现线索：[Arcadia-1](https://github.com/Arcadia-1)（不是单独学习项目；发现具体仓库后再加入表格）。
+
+## 近期核验记录
+
+- **2026-12-07 · gator**。核验上游提交 [f9b0582](https://github.com/FengyanWong/gator/commit/f9b0582f8a2da8cc1a38d566ad0d87cb4e6b295e)。README 给出 ngspice 与 Virtuoso/Spectre 两条执行路径及限制，[内置五管 OTA deck](https://github.com/FengyanWong/gator/blob/f9b0582f8a2da8cc1a38d566ad0d87cb4e6b295e/examples/circuits/ngspice_ota5_level1.cir) 明确可变 W/L、负载与 gain_db、ugf_hz、phase_margin_deg 测量。许可证为 MIT。
+- **2026-12-07 · gmid（Mosplot）**。核验上游提交 [6c4c5e1](https://github.com/medwatt/gmid/commit/6c4c5e164295c60a8b996f9dff8a79c64456ddaf)。[优化说明](https://github.com/medwatt/gmid/blob/6c4c5e164295c60a8b996f9dff8a79c64456ddaf/docs/optimization.md) 与 [Miller OTA 模型](https://github.com/medwatt/gmid/blob/6c4c5e164295c60a8b996f9dff8a79c64456ddaf/examples/designs/VoltageAmplifiers/SingleEnded/Miller/nmos/design.py) 证实该流用 LUT、手写拓扑方程、跨角规格与生成网表协同工作。README 声明支持 ngspice、HSPICE 和 Spectre。许可证为 Apache-2.0。
+- **2026-12-07 · DesignTools / LCDCO**。核验上游提交 [62fcdd3](https://github.com/emmanestallo/DesignTools/commit/62fcdd3e9c7fcdc1d6a0184ed6701d983623152f)。[LCDCO 项目说明](https://github.com/emmanestallo/DesignTools/blob/62fcdd3e9c7fcdc1d6a0184ed6701d983623152f/Design/IHP130/LCDCO/README.md) 列出了 IHP SG13G2 workspace、EM 结果、testbench、GDS 与 DRC/LVS 声称的结果。作者明确表示设计报告及已保存仿真结果未纳入仓库，因此结果尚待本地复跑核对。许可证为 MIT。
